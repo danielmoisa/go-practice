@@ -2,7 +2,6 @@ package main
 
 import (
 	"database/sql"
-	"errors"
 	"fmt"
 
 	_ "github.com/mattn/go-sqlite3"
@@ -88,33 +87,71 @@ func (ps *ProductStore) GetProduct(id int64) (*Product, error) {
 
 // UpdateProduct updates an existing product
 func (ps *ProductStore) UpdateProduct(product *Product) error {
-	// TODO: Update the product in the database
-	// TODO: Return an error if the product doesn't exist
-	return errors.New("not implemented")
+	// Update the product in the database
+	result, err := ps.db.Exec("UPDATE products SET name = ?, price = ?, quantity = ?, category = ? WHERE id = ?", product.Name, product.Price, product.Quantity, product.Category, product.ID)
+	if err != nil {
+		return err
+	}
+
+	// Return an error if the product doesn't exist
+	rows, err := result.RowsAffected()
+	if err != nil {
+		return err
+	}
+	if rows == 0 {
+		return fmt.Errorf("product with ID %d not found", product.ID)
+	}
+
+	return nil
 }
 
 // DeleteProduct removes a product by ID
 func (ps *ProductStore) DeleteProduct(id int64) error {
-	// TODO: Delete the product from the database
+	// Delete the product from the database
+	results, err := ps.db.Exec("DELETE FROM products WHERE id = ?", id)
+	if err != nil {
+		return err
+	}
 	// TODO: Return an error if the product doesn't exist
-	return errors.New("not implemented")
+	rows, err := results.RowsAffected()
+	if err != nil {
+		return err
+	}
+	if rows == 0 {
+		return fmt.Errorf("product with ID %d not found", id)
+	}
+
+	return nil
 }
 
 // ListProducts returns all products with optional filtering by category
 func (ps *ProductStore) ListProducts(category string) ([]*Product, error) {
-	// TODO: Query the database for products
-	// TODO: If category is not empty, filter by category
-	// TODO: Return a slice of Product pointers
-	return nil, errors.New("not implemented")
-}
+	query := "SELECT id, name, price, quantity, category FROM products"
+	var args []any
+	if category != "" {
+		query += " WHERE category = ?"
+		args = append(args, category)
+	}
 
-// BatchUpdateInventory updates the quantity of multiple products in a single transaction
-func (ps *ProductStore) BatchUpdateInventory(updates map[int64]int) error {
-	// TODO: Start a transaction
-	// TODO: For each product ID in the updates map, update its quantity
-	// TODO: If any update fails, roll back the transaction
-	// TODO: Otherwise, commit the transaction
-	return errors.New("not implemented")
+	results, err := ps.db.Query(query, args...)
+	if err != nil {
+		return nil, err
+	}
+	defer results.Close()
+
+	products := []*Product{}
+	for results.Next() {
+		product := &Product{}
+		if err := results.Scan(&product.ID, &product.Name, &product.Price, &product.Quantity, &product.Category); err != nil {
+			return nil, err
+		}
+		products = append(products, product)
+	}
+	if err := results.Err(); err != nil {
+		return nil, err
+	}
+
+	return products, nil
 }
 
 func main() {
