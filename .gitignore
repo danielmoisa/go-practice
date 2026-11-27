@@ -1,0 +1,7 @@
+# Stray SQLite database if a program is run from the repo root.
+/sqlite.db
+
+# Binaries produced by `cd <dir> && go build .`
+/concurrency/concurrency
+/sql/sql
+/hacktools/zipcrack/zipcrack

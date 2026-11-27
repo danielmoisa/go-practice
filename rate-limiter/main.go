@@ -17,6 +17,9 @@ func NewRateLimiter(requestsPerSecond int) *RateLimiter {
 }
 
 func (rl *RateLimiter) Process(requests <-chan int, results chan<- string) {
+	// Close results on exit so the consumer's range loop ends instead of blocking.
+	defer close(results)
+
 	// Calculate the interval between requests
 	interval := time.Second / time.Duration(rl.requestsPerSecond)
 	ticker := time.NewTicker(interval)
