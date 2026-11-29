@@ -8,6 +8,11 @@
 
 package main
 
+import (
+	"fmt"
+	"os"
+)
+
 // ---------------------------------------------------------
 // EXERCISE: Greet More People
 //
@@ -29,6 +34,13 @@ package main
 
 func main() {
 	// TYPE YOUR CODE HERE
+	count := len(os.Args)
+
+	fmt.Printf("There are %v people!\n", count)
+	fmt.Printf("Hello great %v!\n", os.Args[1])
+	fmt.Printf("Hello great %v!\n", os.Args[2])
+	fmt.Printf("Hello great %v!\n", os.Args[3])
+	fmt.Println("Nice to meet you all.")
 
 	// BONUS #1:
 	// Observe the error if you pass less then 3 arguments.

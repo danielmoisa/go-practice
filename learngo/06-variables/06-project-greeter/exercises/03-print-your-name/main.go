@@ -8,6 +8,8 @@
 
 package main
 
+import "os"
+
 // ---------------------------------------------------------
 // EXERCISE: Print Your Name
 //
@@ -33,5 +35,8 @@ package main
 
 func main() {
 	// get your name from the command-line
+	name := os.Args[1]
+
 	// and print it
+	println(name)
 }
