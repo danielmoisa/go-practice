@@ -33,12 +33,15 @@ package main
 func main() {
 	// UNCOMMENT THE CODE BELOW:
 
-	// var (
-	// 	perimeter        int
-	// 	width, height = 5, 6
-	// )
+	var (
+		perimeter     int
+		width, height = 5, 6
+	)
 
 	// USE THE VARIABLES ABOVE WHEN CALCULATING YOUR RESULT
 
 	// ADD YOUR CODE BELOW
+	perimeter = (width * 2) + (height * 2)
+
+	println(perimeter)
 }
