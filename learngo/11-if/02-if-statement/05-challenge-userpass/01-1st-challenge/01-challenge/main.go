@@ -8,6 +8,11 @@
 
 package main
 
+import (
+	"fmt"
+	"os"
+)
+
 // ---------------------------------------------------------
 // CHALLENGE #1
 //  Create a user/password protected program.
@@ -34,4 +39,18 @@ package main
 // ---------------------------------------------------------
 
 func main() {
+	if len(os.Args) != 3 {
+		fmt.Println("Usage: [username] [password]")
+		return
+	}
+
+	username, pass := os.Args[1], os.Args[2]
+
+	if username != "jack" {
+		fmt.Printf("Access denied for %q.\n", username)
+	} else if pass != "1888" {
+		fmt.Printf("Invalid password for %q.\n", username)
+	} else {
+		fmt.Printf("Access granted to %q.\n", username)
+	}
 }
