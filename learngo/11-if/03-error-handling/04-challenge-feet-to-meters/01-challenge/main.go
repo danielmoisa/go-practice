@@ -46,7 +46,11 @@ func main() {
 
 	arg := os.Args[1]
 
-	feet, _ := strconv.ParseFloat(arg, 64)
+	feet, err := strconv.ParseFloat(arg, 64)
+	if err != nil {
+		fmt.Print(err)
+		return
+	}
 	meters := feet * 0.3048
 
 	fmt.Printf("%g feet is %g meters.\n", feet, meters)

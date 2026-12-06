@@ -8,6 +8,8 @@
 
 package main
 
+import "fmt"
+
 // ---------------------------------------------------------
 // EXERCISE: Print the literals
 //
@@ -24,5 +26,9 @@ package main
 // ---------------------------------------------------------
 
 func main() {
-	// Use fmt.Println()
+	fmt.Println(21)
+	fmt.Println(2.0)
+	fmt.Println(true)
+	fmt.Println("Alex")
+	fmt.Println("Salut")
 }
