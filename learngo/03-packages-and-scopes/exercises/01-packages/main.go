@@ -28,5 +28,7 @@ package main
 // ---------------------------------------------------------
 
 func main() {
-	// call functions of the other files here
+	// call functions of the other files here\
+	hi()
+	greet()
 }

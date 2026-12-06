@@ -21,12 +21,15 @@ package main
 //  hi
 // ---------------------------------------------------------
 
-// ?
-// ?
-// ?
+import (
+	f "fmt"
+	format "fmt"
+
+	fm "fmt"
+)
 
 func main() {
-	// ?
-	// ?
-	// ?
+	f.Println("Fmt 1")
+	format.Println("Fmt 1")
+	fm.Println("Fmt 1")
 }
