@@ -4,26 +4,32 @@ import (
 	"bufio"
 	"fmt"
 	"io"
+	"log/slog"
 	"os"
 
+	"github.com/danielmoisa/go-practice/text-editor/editor"
 	"github.com/danielmoisa/go-practice/text-editor/linux"
 	"github.com/danielmoisa/go-practice/text-editor/utils"
 )
 
-type RawMode interface {
-	EnableRawMode() (func(), error)
-}
-
-type EditorConfig struct {
-	restore func()
-}
-
-var editorState EditorConfig = EditorConfig{}
+var restoreFunc func()
 
 func init() {
+	var f *os.File
 	var err error
+	userTempDir, _ := os.UserConfigDir()
+	if f, err = utils.CreateLoggerFile(userTempDir); err != nil {
+		utils.SafeExit(nil, err)
+	}
+
+	handlerOptions := &slog.HandlerOptions{}
+	handlerOptions.Level = slog.LevelDebug
+
+	loggerHandler := slog.NewTextHandler(f, handlerOptions)
+	slog.SetDefault(slog.New(loggerHandler))
+
 	u := linux.NewUnixRawMode()
-	editorState.restore, err = u.EnableRawMode()
+	restoreFunc, err = u.EnableRawMode()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error: %s\r\n", err)
 		os.Exit(1)
@@ -31,8 +37,8 @@ func init() {
 }
 
 func main() {
-	defer editorState.restore()
-	defer utils.SafeExit(editorState.restore, nil)
+	editor := editor.NewEditor(restoreFunc)
+	editor.EditorLoop()
 
 	// Get the standard input.
 	r := bufio.NewReader(os.Stdin)

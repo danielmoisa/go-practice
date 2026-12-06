@@ -19,6 +19,7 @@ func SafeExit(f func(), err error) {
 
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error: %s\r\n", err)
+		fmt.Fprintf(os.Stdout, "%c[H", ESC)
 		os.Exit(1)
 	}
 
