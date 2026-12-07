@@ -8,6 +8,12 @@
 
 package main
 
+import (
+	"fmt"
+	"os"
+	"strconv"
+)
+
 // ---------------------------------------------------------
 // EXERCISE: Odd or Even
 //
@@ -37,4 +43,22 @@ package main
 // ---------------------------------------------------------
 
 func main() {
+	if len(os.Args) < 2 {
+		fmt.Println("Pick a number")
+		return
+	}
+
+	nr, err := strconv.Atoi(os.Args[1])
+	if err != nil {
+		fmt.Println(os.Args[1], "is not a valid number")
+		return
+	}
+
+	if nr%2 == 0 {
+		fmt.Println(nr, "is an even number")
+	} else if nr%2 != 0 {
+		fmt.Println(nr, "is an odd number")
+	} else if nr%8 == 2 {
+		fmt.Println(nr, "is an even number and it's divisible by 8")
+	}
 }

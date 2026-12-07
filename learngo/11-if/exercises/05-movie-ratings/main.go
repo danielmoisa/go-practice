@@ -8,6 +8,12 @@
 
 package main
 
+import (
+	"fmt"
+	"os"
+	"strconv"
+)
+
 // ---------------------------------------------------------
 // STORY
 //
@@ -53,4 +59,18 @@ package main
 // ---------------------------------------------------------
 
 func main() {
+	ageStr := os.Args[1]
+	age, err := strconv.Atoi(ageStr)
+	if err != nil || age == 0 {
+		fmt.Println(err)
+		return
+	}
+
+	if age > 17 {
+		fmt.Println("R-Rated")
+	} else if age > 13 && age < 17 {
+		fmt.Println("PG-Rated")
+	} else if age < 13 {
+		fmt.Println("PG-Rated")
+	}
 }
