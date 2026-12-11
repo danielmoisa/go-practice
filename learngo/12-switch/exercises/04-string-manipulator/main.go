@@ -8,6 +8,12 @@
 
 package main
 
+import (
+	"fmt"
+	"os"
+	"strings"
+)
+
 // ---------------------------------------------------------
 // STORY
 //  You want to write a program that will manipulate a
@@ -43,6 +49,33 @@ package main
 //    Unknown command: "genius"
 // ---------------------------------------------------------
 
-func main() {
+const (
+	lower = "lower"
+	upper = "upper"
+	title = "title"
+)
 
+const usage = `[command] [string]
+
+Available commands: lower, upper and title`
+
+func main() {
+	cmd := os.Args[1]
+	str := os.Args[2]
+
+	if len(os.Args) != 3 {
+		fmt.Println(usage)
+		return
+	}
+
+	switch cmd {
+	case lower:
+		strings.ToLower(str)
+	case upper:
+		strings.ToUpper(str)
+	case title:
+		strings.ToTitle(str)
+	default:
+		fmt.Printf("Unknown command: %s\n", cmd)
+	}
 }
